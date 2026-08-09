@@ -27,8 +27,9 @@ class SoilScreen extends StatelessWidget {
       return Center(child: Text('Waiting for the first sensor reading...', style: AppFonts.mono()));
     }
 
-    final color = c['color'] as Map<String, dynamic>;
-    final swatch = Color.fromARGB(255, color['r'], color['g'], color['b']);
+    final color = c['color'] as Map<String, dynamic>?;
+    final swatch = color != null ? Color.fromARGB(255, color['r'], color['g'], color['b']) : null;
+    final leafLabel = color != null ? _leafColorLabel(color) : 'Color sensor not connected';
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
@@ -71,7 +72,7 @@ class SoilScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(child: MiniStat(icon: Icons.wb_sunny_outlined, value: '${(c['light_level'] as num).round()}', unit: '%', label: 'Light')),
               const SizedBox(width: 12),
-              Expanded(child: MiniStat(icon: Icons.eco_outlined, swatch: swatch, label: _leafColorLabel(color))),
+              Expanded(child: MiniStat(icon: Icons.eco_outlined, swatch: swatch, label: leafLabel)),
             ],
           ),
         ),
